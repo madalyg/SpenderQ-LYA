@@ -39,6 +39,12 @@ pip install -e .
 pip install matplotlib scipy
 ```
 
+Absorption detection runs DR16Q's `absorption.py` with this same interpreter. Those packages are an extra, and CI installs them on a clean machine:
+
+```bash
+pip install -e ".[absorption]"
+```
+
 Trained SpenderQ weights (`qso.dr1.hiz*.pt`) are under `src/spenderq/dat/`. The original SpenderQ training and DESI/PICCA scripts in `bin/` and `doc/` are unchanged upstream code.
 
 ## Run
