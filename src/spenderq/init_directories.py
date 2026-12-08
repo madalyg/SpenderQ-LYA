@@ -1,4 +1,4 @@
-5"""
+"""
 init_directories.py
 
 Reads a variability CSV (format: Quasar Name, Observation 1, Observation 2, Redshift),
