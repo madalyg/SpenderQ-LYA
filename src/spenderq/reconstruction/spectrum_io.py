@@ -1,4 +1,4 @@
-"""Pipeline inputs: the quasar CSV, per-quasar folder names, and SDSS-like FITS spectra."""
+"""Pipeline inputs: the quasar CSV, per-quasar folder names, and SDSS formatted FITS spectra."""
 
 import csv
 from pathlib import Path
@@ -33,6 +33,14 @@ def quasar_dir(quasar_name):
     """Return the directory stem: everything before the '+' in the quasar name."""
     idx = quasar_name.find("+")
     return quasar_name[:idx] if idx != -1 else quasar_name
+
+
+def plate_mjd_fiber(path):
+    """PLATE-MJD-FIBER from a spectrum filename, without the spec- prefix or extension."""
+    parts = Path(path).stem.split("-")
+    if parts[0] == "spec" and len(parts) >= 4:
+        return "-".join(parts[1:4])
+    return Path(path).stem
 
 
 def get_mjd(path):

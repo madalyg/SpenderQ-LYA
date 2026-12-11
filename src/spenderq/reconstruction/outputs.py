@@ -1,6 +1,10 @@
-"""Text and CSV outputs written by both the individual-epoch and multi-epoch analyses."""
+"""Text and CSV outputs written by both the individual epoch and multi-epoch analyses.
+Returns the CSV needed for absorption.py as well as an independent summary of
+pass/fail results.
+"""
 
 import csv
+from pathlib import Path
 
 import numpy as np
 
@@ -29,6 +33,31 @@ def save_recon_norm_txt(epoch, outpath, rest_frame=False):
         header=f"{'wave_rest' if rest_frame else 'wave_obs'}  flux_over_recon  err",
     )
     return outpath
+
+
+SUMMARY_HEADER = ["Spectrum", "Quasar", "Passed?", "Failure mode"]
+
+
+class SummaryWriter:
+    """Append one SUMMARY.csv row at a time.
+
+    The file is replaced when the writer opens, then each spectrum is one row.
+    """
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self._fh = open(self.path, "w", newline="", encoding="utf-8")
+        self._writer = csv.writer(self._fh)
+        self._writer.writerow(SUMMARY_HEADER)
+        self._fh.flush()
+
+    def write(self, spectrum, quasar, passed, failure_mode):
+        self._writer.writerow([spectrum, quasar, "Y" if passed else "N", "" if passed else failure_mode])
+        self._fh.flush()
+
+    def close(self):
+        self._fh.close()
+        print(f"Saved {self.path}")
 
 
 def save_absorption_csv(out_csv, entries):

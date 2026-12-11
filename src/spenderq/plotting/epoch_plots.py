@@ -1,4 +1,4 @@
-"""Per-epoch plots of a SpenderQ reconstruction, made in both analysis modes."""
+"""Individual epoch plots of a SpenderQ reconstruction, made in both analysis modes."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -8,7 +8,7 @@ from spenderq.spectral_lines import LYA, LYB, RECON_PLOT_XLIM_REST
 
 
 def masked_forest_pixels(epoch):
-    """Lyα-forest pixels SpenderQ weighted down when fitting the continuum."""
+    """Masked pixels in the Lya forest that SpenderQ weighted down when fitting the continuum."""
     wave_rest = epoch.wave / (1.0 + epoch.z_qso)
     lya_forest = (wave_rest > LYB) & (wave_rest < LYA)
     return lya_forest & (epoch.ivar > 0) & (epoch.weight_clipped == 0)
@@ -43,7 +43,10 @@ def plot_reconstruction(epoch, out_dir, observed=False, show=False):
     ax.set_ylabel("normalized flux")
     ax.set_xlabel("observed wavelength [Å]" if observed else "rest-frame wavelength [Å]")
     ax.legend(loc="upper right", fontsize=14)
-    mark_lines(ax, epoch.z_qso if observed else 0.0)
+    mark_lines(
+        ax, epoch.z_qso if observed else 0.0,
+        anchor_window=epoch.anchor_window, anchor_windows=epoch.anchor_windows,
+    )
 
     name = epoch.path.name
     if observed:
@@ -67,7 +70,10 @@ def plot_flux_over_continuum(epoch, out_dir, show=False):
     ax.set_ylabel("flux / SpenderQ continuum")
     ax.set_ylim(0.0, 2.0)
     ax.set_xlim(RECON_PLOT_XLIM_REST[0] * (1.0 + z_qso), RECON_PLOT_XLIM_REST[1] * (1.0 + z_qso))
-    mark_lines(ax, z_qso, label_y=ax.get_ylim()[1] * 0.97)
+    mark_lines(
+        ax, z_qso, label_y=ax.get_ylim()[1] * 0.97,
+        anchor_window=epoch.anchor_window, anchor_windows=epoch.anchor_windows,
+    )
     ax.legend(fontsize=14)
 
     outpath = out_dir / f"{epoch.path.stem}_flux_over_continuum_observed.png"

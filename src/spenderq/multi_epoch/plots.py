@@ -1,4 +1,4 @@
-"""Two-panel plots comparing a pair of reconstructed epochs."""
+"""Plots comparing a pair of reconstructed epochs."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -11,7 +11,7 @@ SDSS_WINDOW_OBS = (3800.0, 6000.0)
 
 
 def plot_continuum_ratio_panels(a, b, ratio_ab, ratio_ba, out_dir, show=False):
-    """Plot continuum_A / continuum_B and the reverse over the Lyβ–Lyα forest."""
+    """Plot continuum_A / continuum_B"""
     z_qso = a.z_qso
     lo, hi = lya_region_observed(z_qso)
     in_range = (a.wave >= lo) & (a.wave <= hi)
@@ -56,10 +56,12 @@ def _plot_epoch_pair(a, b, top, bottom, ylabel_op, baseline, ylim, kind, out_dir
         ax.axhline(baseline, color="0.5", ls="--", lw=0.8)
         ax.set_ylabel(f"MJD {num} {ylabel_op} MJD {den}")
         ax.set_ylim(*ylim)
-    mark_lines(axes[0], z_qso, labeled=("N V", "C IV"))
-    mark_lines(axes[1], z_qso, labeled=())
+        ax.set_xlim(*SDSS_WINDOW_OBS)
+    used = [epoch.anchor_window for epoch in (a, b) if epoch.anchor_window is not None]
+    windows = a.anchor_windows
+    mark_lines(axes[0], z_qso, labeled=("N V", "C IV"), anchor_window=used, anchor_windows=windows)
+    mark_lines(axes[1], z_qso, labeled=(), anchor_window=used, anchor_windows=windows)
     axes[1].set_xlabel("observed wavelength [Å]")
-    axes[1].set_xlim(*SDSS_WINDOW_OBS)
 
     suffix = "cont_norm_ratio" if kind == "ratio" else "cont_norm_ratio_difference"
     outpath = out_dir / f"{a.path.stem}_vs_{b.path.stem}_{suffix}_observed.png"

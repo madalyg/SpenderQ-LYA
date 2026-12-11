@@ -6,7 +6,7 @@ creates one subdirectory per quasar, and fills it with that quasar's FITS spectr
 
 By default the spectra are the dereddened FITS files written by convert_fits.py
 (<CSV folder>/input-files-fits/). They are copied into the quasar folders, replacing any
-file of the same name (e.g. a raw SAS download); identical files are left alone so
+file of the same name (e.g. a raw SAS download). identical files are left alone so
 finished analyses are not rerun. With --download, the raw SDSS DR16 spectra are
 downloaded from SAS instead.
 
@@ -58,7 +58,7 @@ def parse_fits_filename(filename):
 
 
 def sdss_download_urls(filename):
-    """Yield candidate SAS URLs for a given spec filename."""
+    """Return  SAS URLs for a given spec filename."""
     plate, mjd, fiber = parse_fits_filename(filename)
     fname = f"spec-{plate:04d}-{mjd:05d}-{fiber:04d}.fits"
     plate_dir = f"{plate:04d}"
@@ -132,6 +132,10 @@ def init_directories(csv_path, base_dir, fits_dir=None):
         raise FileNotFoundError(f"FITS folder not found: {fits_dir} (run convert_fits.py first?)")
 
     base_dir.mkdir(parents=True, exist_ok=True)
+    # Pairs that pass every check in success_criteria.passes_success_criteria are written here.
+    passed_dir = base_dir / "recon_norm_ratios" / "passed-success-criteria"
+    passed_dir.mkdir(parents=True, exist_ok=True)
+    print(f"Passed ratios: {passed_dir}")
 
     with open(csv_path, newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
