@@ -10,6 +10,8 @@ It is built to run on large datasets: one CSV of quasars and two FITS filenames 
 
 ## Pipeline
 
+**Current branch with latest changes: process-dereddened-spectra**
+
 1. **CSV** — one row per quasar, two observations.
 2. **`init_directories.py`** — one folder per quasar; downloads the two SDSS spectra.
 3. **`analyze_ehvo.py`** — SpenderQ reconstruction for each spectrum, analysis plots, and a direct comparison of the two epochs.
