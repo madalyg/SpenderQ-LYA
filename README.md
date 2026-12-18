@@ -1,12 +1,12 @@
 # SpenderQ-LYA
 
-Automated pipeline based on https://github.com/galactic-ai/SpenderQ for finding **extremely high-velocity outflow (EHVO)** absorption in SDSS quasar spectra, including troughs from outflows at v > 20% the speed of light that are buried deep in the Lyman-Alpha (Ly-α) forest.
+Automated pipeline for finding **extremely high-velocity outflow (EHVO)** absorption in SDSS quasar spectra, including troughs from outflows at v > 20% the speed of light that are buried deep in the Lyman-Alpha (Ly-α) forest.
 
-Only two such forest EHVOs have been identified. The absorption is mixed with the Ly-α forest, so they cannot be identified from a single spectrum by eye. This repo uses [SpenderQ](https://github.com/changhoonhahn/SpenderQ) to reconstruct the unabsorbed continuum, then compares **two epochs of the same quasar**.
+Only two EHVOs > 0.2c have been identified. The absorption is mixed with the Ly-α forest, so they cannot be identified from a single spectrum by eye. This repo uses **[SpenderQ](https://github.com/changhoonhahn/SpenderQ)** to reconstruct the unabsorbed continuum, then compares two epochs of the same quasar.
 
 **First principles.** Outflow absorption varies between epochs due to the fast-moving nature of the gases in quasar outflows. Ly-α forest lines do not since they stay relatively constant over the timescales in which we observe quasars. Dividing two spectra of the same quasar therefore isolates the variable (outflow) absorption and cancels the Ly-α forest lines. Each spectrum is first divided by its SpenderQ reconstruction, which normalizes it since the underlying quasar continuum is the same in both epochs of observation. Dividing those continuum-normalized spectra by each other amplifies the variable absorption between epochs.
 
-It is built to run on large datasets: one CSV of quasars and two FITS filenames per object, for any SDSS data release that uses the usual `spec-PLATE-MJD-FIBER.fits` naming.
+It is built to run on large datasets: one CSV of quasars and two FITS filenames per object.
 
 ## Pipeline (the order to run)
 
@@ -39,7 +39,7 @@ pip install -e .
 pip install matplotlib scipy
 ```
 
-Absorption detection runs DR16Q's `absorption.py` with this same interpreter. Those packages are an extra, and CI installs them on a clean machine:
+Absorption detection runs DR16Q's `absorption.py` with this same interpreter. CI installs its packages on a clean machine:
 
 ```bash
 pip install -e ".[absorption]"
