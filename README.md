@@ -10,8 +10,6 @@ It is built to run on large datasets: one CSV of quasars and two FITS filenames 
 
 ## Pipeline (the order to run)
 
-**Current branch with latest changes: process-dereddened-spectra**
-
 1. **CSV** — one row per quasar, two observations.
 2. **`convert_fits.py`** — converts the dereddened text spectra in `<case>/input-files-unnormalized/` (`.dr16`, `.dr9`, `.txt`) to observed-frame FITS with an `ivar` column, in `<case>/input-files-fits/`.
 3. **`init_directories.py`** — one folder per quasar, filled with its dereddened FITS from `input-files-fits/` (or raw SDSS spectra downloaded from SAS with `--download`).
