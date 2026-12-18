@@ -1,0 +1,7 @@
+# Packages DR16Q absorption.py imports when this repo launches it.
+# CI installs this file on a clean machine. pip install -e ".[absorption]" reads the same list.
+numpy
+pandas
+matplotlib
+scipy
+pymupdf

@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  absorption-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install absorption.py's packages on a clean machine
+        run: pip install -r requirements-absorption.in
+      - name: Import those packages the way run_absorption.py does
+        run: python src/spenderq/bin/run_absorption.py --check

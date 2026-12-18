@@ -1,7 +1,18 @@
+from pathlib import Path
+
 from setuptools import setup, find_packages
 
 
 long_description = open('README.md').read()
+
+
+def requirement_lines(path):
+    lines = []
+    for line in Path(path).read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            lines.append(line)
+    return lines
 
 setup(
     name="SpenderQ",
@@ -26,5 +37,6 @@ setup(
         "Topic :: Scientific/Engineering :: Astronomy"
     ],
     keywords = ['spectroscopy','autoencoder','quasars'],
-    install_requires=["torch", "numpy", "accelerate", "torchinterp1d", "astropy", "humanize", "psutil", "GPUtil", "nflows"]
+    install_requires=["torch", "numpy", "accelerate", "torchinterp1d", "astropy", "humanize", "psutil", "GPUtil", "nflows"],
+    extras_require={"absorption": requirement_lines("requirements-absorption.in")},
 )
